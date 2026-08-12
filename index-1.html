@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zarina ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Comfortaa',sans-serif}
+
+body{
+  margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
+  overflow:hidden;position:relative;
+  background:linear-gradient(160deg,#ffe4e1,#ffd3d3,#ffc9de);
+  background-size:200% 200%;
+  animation:bgMove 10s ease infinite;
+}
+@keyframes bgMove{0%{background-position:0% 0%}50%{background-position:100% 100%}100%{background-position:0% 0%}}
+
+.wrap{width:min(92%,440px);text-align:center;position:relative;z-index:2;padding:20px}
+
+.screen{display:none;animation:fadeIn .6s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.sub{font-family:'Caveat',cursive;color:#e0507e;font-size:26px;font-weight:700;margin-bottom:6px}
+h1{color:#4a2038;font-size:30px;line-height:1.25;margin:6px 0 16px}
+p{color:#7a4a5c;font-size:16px;line-height:1.5;margin:0 0 26px}
+
+.btn{
+  display:block;width:100%;border:0;border-radius:20px;padding:18px 22px;
+  margin:10px 0;font-size:17px;font-weight:700;cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.btn:active{transform:scale(.96)}
+
+.correct{
+  background:linear-gradient(135deg,#ff4f91,#e0356f);
+  color:#fff;box-shadow:0 10px 25px #ff4f9155;
+  animation:pulseGlow 1.8s ease-in-out infinite;
+}
+@keyframes pulseGlow{0%,100%{box-shadow:0 10px 25px #ff4f9155}50%{box-shadow:0 10px 40px #ff4f91aa}}
+
+.decoy{
+  background:#fff;color:#7d3159;box-shadow:0 6px 18px #0002;
+  position:relative;
+}
+
+.no-fixed{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%);
+  background:#3a1f2c;color:#fff;border:0;border-radius:30px;
+  padding:12px 22px;font-size:14px;font-weight:700;cursor:pointer;
+  z-index:5;transition:left .18s ease, top .18s ease, bottom .18s ease;
+}
+
+/* Sayoz orqa fon - suzuvchi qalblar */
+.bgheart{position:fixed;bottom:-40px;z-index:1;opacity:.5;animation:driftUp linear infinite;pointer-events:none}
+@keyframes driftUp{to{transform:translateY(-115vh) translateX(15px) rotate(360deg);opacity:0}}
+
+.float{position:fixed;top:105vh;font-size:22px;animation:up linear forwards;z-index:1;opacity:.9;pointer-events:none}
+@keyframes up{to{transform:translateY(-120vh) rotate(360deg);opacity:0}}
+
+.final-card{
+  background:#ffffffb0;backdrop-filter:blur(10px);border-radius:26px;
+  padding:34px 24px;box-shadow:0 20px 60px #0002;
+}
+.final-card .heart-big{font-size:60px;animation:beat 1.2s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes popSticker{0%{transform:scale(.3) translateY(0);opacity:0}30%{transform:scale(1.3) translateY(-10px);opacity:1}100%{transform:scale(1) translateY(-40px);opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Ekran 1: Boshlash -->
+  <div class="screen active" id="s0">
+    <div class="sub">sen uchun, Zarina ❤️</div>
+    <h1>Kichkina kviz —<br>katta sir bilan</h1>
+    <p>Bir nechta savolga javob ber... lekin ehtiyot bo'l — ba'zi tugmalar injiq 😏</p>
+    <button class="btn correct" onclick="goTo('s1')">Boshladik ✨</button>
+  </div>
+
+  <!-- Ekran 2: Savol 1 -->
+  <div class="screen" id="s1">
+    <h1>Yakshanba kuni vaqting bormi? ❤️</h1>
+    <button class="btn correct" onclick="goTo('s2')">Ha, albatta bor 💘</button>
+    <button class="btn decoy dodge">Band bo'lishim mumkin 🥴</button>
+    <button class="btn decoy dodge">Hmm, bilmadim 🤔</button>
+  </div>
+
+  <!-- Ekran 3: Savol 2 -->
+  <div class="screen" id="s2">
+    <h1>Birga qayerga boramiz? 📍</h1>
+    <button class="btn correct" onclick="goTo('s2t')">Angren 📍</button>
+    <button class="btn decoy dodge">Yana ishga 🚫</button>
+    <button class="btn decoy dodge">Hech qayerga, dangasalik 🙈</button>
+  </div>
+
+  <!-- Ekran 3t: Vaqt -->
+  <div class="screen" id="s2t">
+    <h1>Soat nechida boraylik? 🕘</h1>
+    <button class="btn correct" onclick="goTo('s2b')">9 da 🕘</button>
+    <button class="btn decoy dodge">Uxlab bo'lib 😴</button>
+    <button class="btn decoy angry-dodge" id="noTimeBtn">Vaqtim yo'q</button>
+  </div>
+
+  <!-- Ekran 3b: Savol 3 -->
+  <div class="screen" id="s2b">
+    <h1>Meni sevasanmi? 🥺</h1>
+    <button class="btn correct" onclick="goTo('s3')">Ha, albatta ❤️</button>
+    <button class="btn decoy dodge">Yo'q 😒</button>
+  </div>
+
+  <!-- Ekran 4: Yakuniy -->
+  <div class="screen" id="s3">
+    <div class="final-card">
+      <div class="heart-big">❤️</div>
+      <h1>Demak, kelishdik! 🥹</h1>
+      <p>Zarina, sen bilan birga vaqt o'tkazishni juda-juda kutaman.<br>
+      Yakshanba, soat 9:00, Angren — bizniki 💘</p>
+    </div>
+  </div>
+
+</div>
+
+<button class="no-fixed" id="noBtn">Yo'q endi 🙅</button>
+
+<script>
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='s3'){ celebrate(); document.getElementById('noBtn').style.display='none'; }
+}
+
+/* Injiq (dodge) tugmalar: bosilganda joyi va matni o'zgaradi */
+const dodgeTexts = {
+  "Band bo'lishim mumkin 🥴": ["Aslida... yo'q 😅","Sen uchun albatta bor ❤️"],
+  "Hmm, bilmadim 🤔": ["O'ylab ko'ryapman...","Bo'ldi, ha deyman 😏"],
+  "Yana ishga 🚫": ["Jonim yo'q 😩","Angren yaxshiroq-ku 📍"],
+  "Hech qayerga, dangasalik 🙈": ["Uy yaxshi-ku 🛋️","Xo'p, Angren bo'lsin 😌"],
+  "Yo'q 😒": ["Ishonmadim 😏","Sevasan, biламан ❤️"]
+};
+let dodgeState = new WeakMap();
+
+document.querySelectorAll('.dodge').forEach(btn=>{
+  const original = btn.textContent.trim();
+  dodgeState.set(btn,0);
+  const escape = (e)=>{
+    e.preventDefault();
+    const texts = dodgeTexts[original];
+    let step = dodgeState.get(btn);
+    step = Math.min(step+1, texts ? texts.length-1 : 0);
+    dodgeState.set(btn,step);
+    if(texts) btn.textContent = texts[step];
+    const dx = (Math.random()*40-20);
+    btn.style.transform = `translateX(${dx}px) rotate(${dx/4}deg)`;
+    setTimeout(()=>{btn.style.transform='';},250);
+  };
+  btn.addEventListener('click',escape);
+  btn.addEventListener('touchstart',escape);
+});
+
+/* "Yo'q endi" tugmasi qochadi */
+const noBtn = document.getElementById('noBtn');
+function escapeNo(e){
+  e.preventDefault();
+  noBtn.style.position='fixed';
+  noBtn.style.bottom='auto';
+  noBtn.style.left = (Math.random()*70+10)+'%';
+  noBtn.style.top = (Math.random()*70+10)+'%';
+}
+noBtn.addEventListener('mouseenter',escapeNo);
+noBtn.addEventListener('click',escapeNo);
+noBtn.addEventListener('touchstart',escapeNo);
+
+/* "Vaqtim yo'q" tugmasi: 😡 stiker chiqaradi va qochadi */
+const noTimeBtn = document.getElementById('noTimeBtn');
+function angryReact(e){
+  e.preventDefault();
+  const sticker = document.createElement('div');
+  sticker.textContent = '😡';
+  sticker.style.position = 'fixed';
+  sticker.style.fontSize = '70px';
+  sticker.style.zIndex = '10';
+  sticker.style.pointerEvents = 'none';
+  const rect = noTimeBtn.getBoundingClientRect();
+  sticker.style.left = (rect.left + rect.width/2 - 35) + 'px';
+  sticker.style.top = (rect.top - 60) + 'px';
+  sticker.style.animation = 'popSticker .9s ease forwards';
+  document.body.appendChild(sticker);
+  setTimeout(()=>sticker.remove(),900);
+
+  noTimeBtn.style.position='fixed';
+  const maxX = window.innerWidth - noTimeBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noTimeBtn.offsetHeight - 20;
+  noTimeBtn.style.left = Math.max(10, Math.random()*maxX) + 'px';
+  noTimeBtn.style.top = Math.max(10, Math.random()*maxY) + 'px';
+}
+noTimeBtn.addEventListener('mouseenter',angryReact);
+noTimeBtn.addEventListener('click',angryReact);
+noTimeBtn.addEventListener('touchstart',angryReact);
+
+/* Doimiy fon: suzuvchi qalblar */
+function spawnBgHeart(){
+  const h=document.createElement('div');
+  h.className='bgheart';
+  h.textContent=['❤️','💕','💖','🌹'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*20)+'px';
+  h.style.animationDuration=(7+Math.random()*6)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),14000);
+}
+setInterval(spawnBgHeart,600);
+
+/* Yakuniy ekran: qalb yomg'iri */
+function celebrate(){
+  for(let i=0;i<70;i++){
+    const x=document.createElement('div');
+    x.className='float';
+    x.textContent=['❤️','💖','💕','✨','🌹','💘'][Math.floor(Math.random()*6)];
+    x.style.left=Math.random()*100+'vw';
+    x.style.fontSize=(16+Math.random()*26)+'px';
+    x.style.animationDuration=(2+Math.random()*3)+'s';
+    document.body.appendChild(x);
+    setTimeout(()=>x.remove(),5500);
+  }
+}
+</script>
+
+</body>
+</html>
